@@ -2,4 +2,7 @@
 export const product = {
   name: 'Objects',
   description: 'Considered essentials for everyday living.',
+  tagline: 'Good things. Everyday.',
+  collectionLabel: 'OBJECTS / EVERYDAY',
+  lang: 'en',
 } as const;

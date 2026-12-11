@@ -14,7 +14,7 @@ local .env files, logs and OS files. Retain .env.example. Run npm ci in the dest
 ## Replace product identity
 
 1. Set package name in package.json and package-lock.json (the script does this).
-2. Update name/description in `src/core/config/product.ts`; root metadata uses this file.
+2. Update name, description, tagline, collection label and `lang` in `src/core/config/product.ts`; root metadata and the header/footer use this file.
 3. Replace the Objects sample copy, visual artwork and colors with actual product content.
 4. Add your own icons, metadata, domain and deployment configuration when needed.
 5. Rewrite PROJECT_CONTEXT with users/problem, features, business rules, environments,

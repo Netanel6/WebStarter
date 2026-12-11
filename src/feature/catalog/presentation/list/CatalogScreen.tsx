@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { product } from '@/core/config/product';
 import { Button } from '@/core/designsystem/Button';
 import { Feedback } from '@/core/designsystem/Feedback';
 import type { ScreenState, UiEvent } from './CatalogModel';
@@ -96,7 +97,9 @@ export function CatalogScreen({
                     <span className={styles.shape}>
                       <span />
                     </span>
-                    <span className={styles.artLabel}>OBJECTS / EVERYDAY</span>
+                    <span className={styles.artLabel}>
+                      {product.collectionLabel}
+                    </span>
                   </div>
                   <div className={styles.cardFooter}>
                     <div>
