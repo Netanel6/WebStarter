@@ -45,7 +45,7 @@ export function createHttpCatalogRepository(
             throw error;
           }
           if (response.status !== 200) {
-            await response.body?.cancel();
+            await response.body?.cancel().catch(() => undefined);
             return { ok: false, error: upstreamError(response, now()) };
           }
           try {

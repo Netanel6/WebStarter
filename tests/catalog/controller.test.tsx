@@ -110,15 +110,6 @@ describe('screen lifecycle and concurrency', () => {
       vi.useRealTimers();
     }
   });
-  it('does not retry non-retryable errors', async () => {
-    const load = vi.fn();
-    const initial = { ok: false, error: appError('DECODING') } as const;
-    const { result } = renderHook(() =>
-      useCatalogController(initial, 1, { load }, vi.fn()),
-    );
-    await act(async () => result.current.onEvent({ type: 'retry' }));
-    expect(load).not.toHaveBeenCalled();
-  });
   it('preserves a successful empty snapshot on failure, and transitions to data on success', () => {
     const empty = initialState({ ok: true, value: [] }, 0);
     const failed = catalogReducer(empty, {
@@ -137,5 +128,42 @@ describe('screen lifecycle and concurrency', () => {
         receivedAt: 2,
       }).uiState,
     ).toMatchObject({ kind: 'data' });
+  });
+});
+
+describe('dead-end recovery after non-retryable failure', () => {
+  it('lets the user retry after a refresh fails with DECODING', async () => {
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, error: appError('DECODING', 200) })
+      .mockResolvedValueOnce({
+        ok: true,
+        value: [{ id: 'new', title: 'New' }],
+      });
+    const { result } = renderHook(() =>
+      useCatalogController(initial, 1, { load }, vi.fn()),
+    );
+    await act(async () => result.current.onEvent({ type: 'refresh' }));
+    expect(result.current.state.uiState).toMatchObject({
+      kind: 'data',
+      refresh: { kind: 'failed', error: { code: 'DECODING' } },
+    });
+    await act(async () => result.current.onEvent({ type: 'retry' }));
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(result.current.state.uiState).toMatchObject({
+      kind: 'data',
+      items: [{ id: 'new', title: 'New' }],
+      refresh: { kind: 'idle' },
+    });
+  });
+  it('lets the user retry from the error state after a FORBIDDEN load', async () => {
+    const load = vi.fn().mockResolvedValue(initial);
+    const forbidden = { ok: false, error: appError('FORBIDDEN', 403) } as const;
+    const { result } = renderHook(() =>
+      useCatalogController(forbidden, 1, { load }, vi.fn()),
+    );
+    await act(async () => result.current.onEvent({ type: 'retry' }));
+    expect(load).toHaveBeenCalledOnce();
+    expect(result.current.state.uiState).toMatchObject({ kind: 'data' });
   });
 });

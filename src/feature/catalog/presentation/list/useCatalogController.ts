@@ -47,8 +47,8 @@ export function useCatalogController(
             ? ui.refresh
             : null;
       if (event.type === 'retry' && !problem) return;
-      if (problem && (!problem.error.retryable || Date.now() < problem.retryAt))
-        return;
+      // A user-initiated retry is always allowed; only a server-requested wait gates it.
+      if (problem && Date.now() < problem.retryAt) return;
       const current = owner.current;
       if (!current.active) return;
       const generation = ++current.generation;
