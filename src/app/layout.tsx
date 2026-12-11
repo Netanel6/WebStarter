@@ -10,7 +10,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang={product.lang}>
       <body>
         <a className="skipLink" href="#main">
           Skip to content
@@ -41,7 +41,7 @@ export default function RootLayout({
             {product.name}
             <span className="brandPeriod">.</span>
           </span>
-          <p>Good things. Everyday.</p>
+          <p>{product.tagline}</p>
           <a href="#main">Back to top ↑</a>
         </footer>
       </body>

@@ -14,7 +14,7 @@ npm run startDev
 ```
 
 Open [localhost:3000](http://localhost:3000). The root redirects to `/catalog`.
-The sample brand is **Objects**; replace it in `src/core/config/product.ts`.
+The sample brand is **Objects**. Its name, description, tagline, collection label and document language live in `src/core/config/product.ts`.
 No external fonts or images are fetched. The illustrations are decorative CSS.
 
 ## Start a new project
@@ -34,29 +34,19 @@ It excludes dependencies, build/test output, Git history and local environment f
 It never overwrites an existing destination or installs anything automatically.
 Manual copying is also supported; follow [ADOPTION](docs/ADOPTION.md).
 
-## GitHub Desktop and branches
+## Branches and CI
 
-This folder is a local Git repository. In GitHub Desktop, choose **File → Add Local
-Repository**, select this project folder, and add it. The initial branch is `main`.
-Use **Publish repository** to create the GitHub remote, choosing the account,
-repository name and visibility there.
-
-Use **Current Branch → New Branch** to create a local feature branch. Commit changes,
-then choose **Publish branch** to push that branch to GitHub. Subsequent commits use
-**Push origin**. Local branches work without a remote; publishing requires a GitHub
-repository and write access.
+The repository is on GitHub at `Netanel6/WebStarter`, with `main` as the default branch.
+Create a feature branch with `git switch -c <name>`, push it with `git push -u origin <name>`,
+and open a pull request against `main`.
 
 `.gitignore` excludes dependencies, generated output and local environment files;
 `.env.example` and `package-lock.json` are tracked. `.gitattributes` normalizes text
-line endings. The existing `.github/workflows/ci.yml` runs validation on pushes and
-pull requests when GitHub Actions is enabled.
+line endings. The `Quality` workflow in `.github/workflows/ci.yml` runs on pushes and
+pull requests.
 
 A project created with `starter:copy` has no Git history. In that new folder run
-`git init -b main`, `git add .`, and `git commit -m "Initial commit"`, then add it to
-GitHub Desktop using the same steps.
-
-See GitHub's [publishing guide](https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop)
-and [branch guide](https://docs.github.com/en/desktop/making-changes-in-a-branch/managing-branches-in-github-desktop).
+`git init -b main`, `git add .`, and `git commit -m "Initial commit"`, then add your own remote.
 
 ## Configure a backend
 
