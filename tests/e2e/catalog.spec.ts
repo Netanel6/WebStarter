@@ -135,12 +135,15 @@ test('initial malformed and empty responses are rendered safely', async ({
   await expect(page.getByRole('main').getByRole('alert')).toContainText(
     'unexpected response',
   );
-  await expect(page.getByRole('button', { name: /Try again/ })).toHaveCount(0);
   expect((await (await request.get('/api/catalog')).json()).error.code).toBe(
     'DECODING',
   );
+  // A non-retryable failure still offers a recovery action, not a dead end.
+  await expect(
+    page.getByRole('button', { name: 'Try again', exact: true }),
+  ).toBeEnabled();
   await control(request, { kind: 'empty' });
-  await page.reload();
+  await page.getByRole('button', { name: 'Try again', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'A little room for something new' }),
   ).toBeVisible();
