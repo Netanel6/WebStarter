@@ -24,19 +24,30 @@ export function CatalogFailure({
 }) {
   // Initial zero keeps SSR/hydration markup identical. Time advances only after mount.
   const [now, setNow] = useState(0);
+  const retryAt = problem.retryAt;
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(timer);
-  }, []);
-  const waiting = problem.retryAt > 0 && now < problem.retryAt;
+    // No timer unless the server asked us to wait. One timer fires at retryAt.
+    if (retryAt <= 0) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const arm = () => {
+      const remaining = retryAt - Date.now();
+      if (remaining <= 0) {
+        setNow(Date.now());
+        return;
+      }
+      // Re-arm if a timer fires marginally early, so the button cannot stay disabled.
+      timer = setTimeout(arm, remaining);
+    };
+    arm();
+    return () => clearTimeout(timer);
+  }, [retryAt]);
+  const waiting = retryAt > 0 && now < retryAt;
   return (
     <div role="alert" className="failure">
       <p>{messages[problem.error.code]}</p>
-      {problem.error.retryable && (
-        <Button onClick={onRetry} disabled={waiting}>
-          {waiting ? 'Try again shortly' : 'Try again'}
-        </Button>
-      )}
+      <Button onClick={onRetry} disabled={waiting}>
+        {waiting ? 'Try again shortly' : 'Try again'}
+      </Button>
     </div>
   );
 }
