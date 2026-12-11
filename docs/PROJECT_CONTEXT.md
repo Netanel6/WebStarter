@@ -8,10 +8,9 @@ and behavior tests. This is an implemented starter, not a deployed production pr
 
 ## Implementation — 2026-10-17
 
-- Stack: Node 24.16.0, npm 11.13.0, Next 16.4.2, React/React DOM 19.3.1, TypeScript 6.0.3.
-- Current status (2026-12-11): `npm run build` on Node 24.16.0 stops with Next's
-  `SecurityFatalError` for Next 16.4.2, so `npm run check` fails at its final build step.
-  Typecheck, lint/boundaries, formatting, docs check and the 54 unit/component tests pass.
+- Stack: Node 24.16.0, npm 11.13.0, Next 16.5.1, React/React DOM 19.3.1, TypeScript 6.0.3.
+- Current status (2026-12-11): on `main` after the Next 16.5.1 update, `npm run check`
+  passes on Node 24.16.0 (typecheck, lint/boundaries, format, 54 unit/component tests, production build).
 - Quality: ESLint 10.13.0 with explicit compatible Next/TypeScript/React Hooks plugins, Prettier 3.9.10, Vitest 5.0.5,
   Testing Library, Playwright 1.64.1. Exact transitive dependencies are in package-lock.json.
 - Routes: `/` redirects to `/catalog`; list and opaque-token details render server-side;
