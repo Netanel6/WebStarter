@@ -52,3 +52,29 @@ authorization, persistence, request limits and mutation protection when the prod
 Run npm run check, npm run docs:check and relevant browser scenarios. Record real backend
 validation separately from mock tests. Initialize the new repository/remote and configure
 hosting only when ready; the starter does not assume a provider or deploy automatically.
+
+## Hosting and headers
+
+As shipped, the starter is a Next.js server app: `src/app/api/catalog` and dynamic routes need a
+Node runtime. `next.config.ts` sends the Content Security Policy, Referrer-Policy and
+X-Content-Type-Options headers through `headers()`, and only a server runtime (`npm run build`
+then `npm start`, or a Node host) sends them.
+
+A static export (`output: 'export'`) does not run `headers()`. When a project moves to a static
+export, set the same headers in the host configuration. TerrariumCatalog does this in
+`firebase.json` for Firebase Hosting. The starter does not choose a host.
+
+After each deploy, check the headers on a real response:
+
+```sh
+curl -sI https://<your-site>/ | grep -i -E "content-security-policy|referrer-policy|x-content-type-options"
+```
+
+## Validation scripts
+
+- `npm run contrast`: checks text, focus and accent colours from `tokens.css` in both themes.
+  Runs inside `npm test`.
+- `npm run test:rules`: Firestore and Storage rules tests on the Firebase emulators. Needs Java.
+  Keep it in CI when the project uses Firebase.
+- `scripts/migration/write-document-fields.mjs`: writes top-level fields of one Firestore
+  document, dry run by default. Use it only after the owner approves the printed plan.
