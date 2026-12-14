@@ -25,6 +25,7 @@ jobs:
       - run: npm run docs:check
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
+      - run: npm run test:rules
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

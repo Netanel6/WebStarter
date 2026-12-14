@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Template rules. Replace the example collections with the project's own, and keep
+// the deny-all rule at the end: anything not listed here is refused.
+//
+// - Public read only for collections the public site shows.
+// - Writes need the `admin` custom claim. The public web app never writes.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.get('admin', false) == true;
+    }
+
+    // Example public collection.
+    match /items/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Example admin-only helper collection (for example, a reservation index).
+    match /adminOnly/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
