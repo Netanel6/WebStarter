@@ -12,6 +12,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.{ts,tsx,mjs}'],
+    // Rules tests need the Firebase emulators; run them with npm run test:rules.
+    exclude: ['tests/rules/**', '**/node_modules/**'],
     setupFiles: ['./tests/support/setup.ts'],
     restoreMocks: true,
   },
